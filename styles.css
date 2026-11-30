@@ -354,8 +354,6 @@ p {
     box-shadow: 0 0 6px var(--status-online-color);
 }
 
-
-
 .glows {
     position: absolute;
     inset: 0;
