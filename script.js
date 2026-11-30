@@ -4,7 +4,7 @@ async function fetchVisitorCount() {
         console.log("Visitor count flag:", alreadycounted);            
         const method = alreadycounted ? "GET" : "POST";
         console.log("HTTP method:", method);
-        const response = await fetch('http://127.0.0.1:8000/api/visitors', { method: method });
+        const response = await fetch('/api/visitors', { method: method });
         const data = await response.json();
         const visitorCount = document.querySelector('#visitor-count');
         visitorCount.textContent = data.count;
