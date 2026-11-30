@@ -2,3 +2,4 @@
 .DS_Store
 inspiration/dev_portfolio.webp
 *.db
+__pycache__/
