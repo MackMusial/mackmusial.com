@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 import sqlite3
 import database  # Ensure the database is initialized
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
@@ -21,3 +22,9 @@ def add_visitor():
     conn.commit()
     conn.close()
     return get_visitor_count()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],  # Adjust this in production for security
+    allow_methods=['*']
+)
