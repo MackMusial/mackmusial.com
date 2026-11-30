@@ -1,6 +1,6 @@
 async function fetchVisitorCount() {
     try {
-        const response = await fetch('visitors.json');
+        const response = await fetch('/api/visitors');
         const data = await response.json();
         const visitorCount = document.querySelector('#visitor-count');
         visitorCount.textContent = data.count;
