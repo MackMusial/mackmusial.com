@@ -163,29 +163,44 @@ p {
     display: flex;
     justify-content: center;
     align-items: center;
+    animation: float 3s ease-in-out infinite;
 }
 
 .badge-server {
     top: 0;
     left: 0;
     background-image: linear-gradient(135deg, #EC4899, #8B5CF6);
-    transform: rotate(10deg);
+    rotate: 10deg;
+    animation-delay: 0.0s;
 }
 
 .badge-code {
     bottom: 0;
     left: 0;
     background-image: linear-gradient(135deg, #8B5CF6, #22D3EE);
-    transform: rotate(-10deg);
+    animation-delay: -1s;
+    rotate: -10deg;
 }
 
 .badge-ai {
     bottom: 0;
     right: 0;
     background-image: linear-gradient(135deg, #22D3EE, #EC4899);
-    transform: rotate(15deg);
+    rotate: 15deg;
+    animation-delay: -2s;
 }
 
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
 
 .code-card {
     position: absolute;
@@ -387,100 +402,82 @@ p {
     background-image: radial-gradient(circle, rgb(217 70 239 / 0.5), transparent 70%);
 }
 
+/* Snowfall.
+   .snowflakes is fixed to the screen, so it keeps snowing while you scroll.
+   Each flake runs two animations on two different properties, so they don't overwrite each other:
+   - snow-fall moves `translate` straight down at a steady (linear) speed
+   - snow-sway moves `transform` side to side and slows at each end (ease-in-out, alternate), like a drifting flake
+   Their durations differ, so a flake's path never repeats exactly.
+   Depth: far = tiny, dim, slow, small sway. near = ❄ crystals, brighter, faster, wider sway and a gentle tilt.
+   Each span sets its own --x (across), --fall and --sway (durations) and --delay inline in index.html.
+   After the holidays: delete the .flake-near spans in index.html and the soft dots stay as dust. */
 .snowflakes {
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
+    pointer-events: none;
 }
 
-/* Christmas mode: each span holds a ❄ (&#10052;), so it's styled as text (color + font-size).
-   To go back to the white dust after the holidays:
-   1. In index.html, empty the spans: <span></span>
-   2. Here, replace color with: width: 0.25rem; height: 0.25rem;
-      background-color: rgb(255 255 255 / 0.6); border-radius: 50%;
-   3. In the :nth-child lines, replace font-size with width/height of 2px or 3px. */
 .snowflakes span {
     position: absolute;
-    animation: fall linear infinite;
-    color: rgb(255 255 255 / 0.6);
+    top: 0;
+    left: var(--x);
+    animation:
+        snow-fall var(--fall) linear var(--delay) infinite,
+        snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
 }
 
-.snowflakes span:nth-child(1) {
-    left: 7%;
-    animation-duration: 8s;
-    animation-delay: 0s;
-    font-size: 20px;
-    top: 35%;
+/* Far and middle flakes are soft dots: the radial gradient fades the edge out, so there's no hard outline */
+.flake-far,
+.flake-mid {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
 }
 
-.snowflakes span:nth-child(2) {
-    left: 23%;
-    animation-duration: 10s;
-    animation-delay: -5s;
-    font-size: 15px;
-    top: 25%;
+.flake-far {
+    --size: 6px;
+    --drift: 8px;
+    opacity: 0.45;
 }
 
-.snowflakes span:nth-child(3) {
-    left: 38%;
-    animation-duration: 12s;
-    animation-delay: -2s;
-    font-size: 12px;
-    top: 15%;
+.flake-mid {
+    --size: 10px;
+    --drift: 16px;
+    opacity: 0.7;
 }
 
-.snowflakes span:nth-child(4) {
-    left: 52%;
-    animation-duration: 9s;
-    animation-delay: -7s;
-    font-size: 17px;
-    top: 45%;
+/* Near flakes are the ❄ crystals, with a soft glow */
+.flake-near {
+    --size: 18px;
+    --drift: 28px;
+    --tilt: 25deg;
+    font-size: var(--size);
+    line-height: 1;
+    color: rgb(255 255 255 / 0.85);
+    text-shadow: 0 0 6px rgb(255 255 255 / 0.6);
 }
 
-.snowflakes span:nth-child(5) {
-    left: 66%;
-    animation-duration: 11s;
-    animation-delay: -4s;
-    font-size: 22px;
-    top: 60%;
-}
-
-.snowflakes span:nth-child(6) {
-    left: 79%;
-    animation-duration: 10s;
-    animation-delay: -1s;
-    font-size: 14px;
-    top: 70%;
-}
-
-.snowflakes span:nth-child(7) {
-    left: 88%;
-    animation-duration: 13s;
-    animation-delay: -6s;
-    font-size: 20px;
-    top: 80%;
-}
-
-.snowflakes span:nth-child(8) {
-    left: 95%;
-    animation-duration: 9s;
-    animation-delay: -3s;
-    font-size: 12px;
-    top: 90%;
-}
-
-@keyframes fall {
-    0% {
-        transform: translateX(0) translateY(-100vh) rotate(0deg);
+@keyframes snow-fall {
+    from {
+        translate: 0 -10vh;
     }
 
-    50% {
-        transform: translateX(5vw) translateY(0) rotate(180deg);
+    to {
+        translate: 0 105vh;
+    }
+}
+
+/* --tilt is only set on crystals; dots fall back to 0deg, so they don't rotate */
+@keyframes snow-sway {
+    from {
+        transform: translateX(calc(var(--drift) * -1)) rotate(calc(var(--tilt, 0deg) * -1));
     }
 
-    100% {
-        transform: translateX(0) translateY(100vh) rotate(0deg);
+    to {
+        transform: translateX(var(--drift)) rotate(var(--tilt, 0deg));
     }
 }
 
@@ -505,6 +502,11 @@ p {
 }
 
 @media (max-width: 600px) {
+
+    /* Fewer flakes on a small screen so it doesn't look busy */
+    .snowflakes span:nth-child(n+19) {
+        display: none;
+    }
 
     /* Smaller glows pushed to the edges so the hero isn't one wash */
     .glow {
@@ -571,7 +573,11 @@ p {
         animation: none;
     }
 
-    .snowflakes span {
+    .snowflakes {
+        display: none;
+    }
+    
+    .badge {
         animation: none;
     }
 }
