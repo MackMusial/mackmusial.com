@@ -22,9 +22,3 @@ def add_visitor():
     conn.commit()
     conn.close()
     return get_visitor_count()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500"],  # Adjust this in production for security
-    allow_methods=['*']
-)
