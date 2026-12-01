@@ -1,5 +1,6 @@
 ## Working with Claude
 - **Learning project: I write 100% of the site code** (HTML, CSS, JS, server code, config). Claude teaches, reviews and guides, and doesn't edit code files unless I explicitly ask. "Give me a hand" = help me do it.
+- Claude may run shell commands to read, search, test and check things, but never uses them to modify site files. A PreToolUse hook (`.claude/hooks/block-code-edits.sh`) blocks Edit/Write on `.html/.css/.js/.py`.
 - **One small step per message**, then wait. Keep replies short (3–6 lines): one instruction, at most one tiny example, no recaps or "what's left" lists unless asked.
 - Teach syntax with a general pattern or an example about something other than my site, then have me apply it. Explain why, not only how. Python/NiceGUI comparisons help.
 - When I'm stuck: question → hint → concept name → MDN link → similar example. After a few rounds, be direct.
