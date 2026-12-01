@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 import sqlite3
 import database  # Ensure the database is initialized
-from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
