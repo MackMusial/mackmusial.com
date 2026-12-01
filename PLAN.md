@@ -11,9 +11,12 @@
 8. Self-hosting on the laptop ✅
 9. Polish: accessibility, Lighthouse, SEO/social tags
 
+## When home (laptop)
+- **Restart Uvicorn** so it drops the CORS middleware (removed 2026-12-01, pushed but the running process has the old code): SSH in → `powershell` → `Stop-ScheduledTask Uvicorn; Start-ScheduledTask Uvicorn` → check the footer count on mackmusial.com.
+
 ## Next (pick one)
 - **Live server status:** `/api/status` route + JS that toggles `.is-online` and swaps the text, so "Server online" stops being hardcoded.
-- **Counter polish:** make the local dev footer show a number (the relative path hits Live Server); check `response.ok` before `.json()`; rename `alreadycounted` → `alreadyCounted`; delete the Copilot comment on `allow_origins`.
+- **Counter polish:** make the local dev footer show a number (the relative path hits Live Server); check `response.ok` before `.json()`; rename `alreadycounted` → `alreadyCounted`.
 - **Badge placement:** move the badges from the square's corners onto the ring's edge; mind the code card on phones.
 - **Code card fixes:** phone text is 0.45rem, aim for ≥0.65rem; check it doesn't cover the pills/buttons from 451 to 1231px.
 

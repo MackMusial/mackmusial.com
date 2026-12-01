@@ -25,7 +25,7 @@ Portfolio site, live at https://mackmusial.com. Story: generalist (web, backend,
 ## What's built
 Hero (ring, glows, glass code card, 3 floating badges with Lucide SVGs, snowfall), About + skill pills, footer, breakpoints at 1040px and 600px, reduced-motion and high-contrast handling, iOS safe areas.
 
-**Visitor counter (Mack-written, live 2026-11-30):** `server/database.py` creates `visitors (id INTEGER PRIMARY KEY, visited_at TEXT)`, imported by `main.py`. `GET /api/visitors` → `{"count": COUNT(*)}`; `POST` inserts `datetime('now')` and returns the count. `CORSMiddleware` allows `http://127.0.0.1:5500` (dev only). `script.js`: localStorage `'counted'` → ternary picks GET/POST → one `fetch('/api/visitors')` → `#visitor-count`. The real `visitors.db` lives only on the laptop (gitignored). Local dev: `cd server`, `uvicorn main:app --reload`. The live count includes 3 test POSTs.
+**Visitor counter (Mack-written, live 2026-11-30):** `server/database.py` creates `visitors (id INTEGER PRIMARY KEY, visited_at TEXT)`, imported by `main.py`. `GET /api/visitors` → `{"count": COUNT(*)}`; `POST` inserts `datetime('now')` and returns the count. No CORS middleware (removed 2026-12-01): the page and API share an origin through Caddy. `script.js`: localStorage `'counted'` → ternary picks GET/POST → one `fetch('/api/visitors')` → `#visitor-count`. The real `visitors.db` lives only on the laptop (gitignored). Local dev: `cd server`, `uvicorn main:app --reload`. The live count includes 3 test POSTs.
 
 ## What Mack has learned
 - **HTML:** semantic structure, relative paths, `href` vs `src`, entities, `aria-hidden`, inline SVG (`viewBox`, `currentColor`), `<script defer>`.
