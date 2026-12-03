@@ -36,7 +36,7 @@
 - Christmas: Santa hat on the ring, red/green glows, string of lights.
 
 ## Before calling it done
-- About says "I wrote every line": practice or rewrite the parts Claude wrote (list in `CLAUDE.md`).
+- About says "I wrote every line": practice or rewrite the parts Claude wrote.
 - The "AI" tagline depends on the chatbot existing.
 - "Server online" must be real (status route).
 - Decide on a public email.

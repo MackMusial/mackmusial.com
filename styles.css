@@ -350,6 +350,11 @@ p {
     height: 0.5rem;
     margin-right: 0.4rem;
     border-radius: 50%;
+    background-color: var(--muted-text-color);
+    box-shadow: 0 0 6px var(--muted-text-color);
+}
+
+.status-dot.is-online {
     background-color: var(--status-online-color);
     box-shadow: 0 0 6px var(--status-online-color);
 }
