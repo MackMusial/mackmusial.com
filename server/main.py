@@ -21,3 +21,7 @@ def add_visitor():
     conn.commit()
     conn.close()
     return get_visitor_count()
+
+@app.get("/api/status")
+def get_status():
+    return {"status": "online"}
