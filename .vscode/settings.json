@@ -1,0 +1,9 @@
+/* Local dev only: Live Server (5500) forwards /api requests to Uvicorn (8000),
+   the same job Caddy's reverse_proxy does on the live site. */
+{
+    "liveServer.settings.proxy": {
+        "enable": true,
+        "baseUri": "/api",
+        "proxyUri": "http://127.0.0.1:8000/api"
+    }
+}

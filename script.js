@@ -25,14 +25,15 @@ async function fetchVisitorCount() {
         console.error('Error fetching visitor count:', error);
     }
 }
-fetchVisitorCount();
 
 async function fetchServerStatus() {
     try {
-        const response = await fetch ('/api/status');
+        const response = await fetch('/api/status');
         const data = await response.json();
-        
+        console.log(data);
     } catch (error) {
         console.error('Error fetching server status:', error);
     }
 }
+fetchServerStatus();
+fetchVisitorCount();
