@@ -27,6 +27,8 @@ async function fetchVisitorCount() {
 }
 
 async function fetchServerStatus() {
+    const statusDot = document.querySelector('.status-dot');
+    const statusText = document.querySelector('#status-text');
     try {
         const response = await fetch('/api/status');
         if (!response.ok) {
@@ -34,12 +36,12 @@ async function fetchServerStatus() {
         }
         const data = await response.json();
         console.log(data);
-        const statusDot = document.querySelector('.status-dot');
         statusDot.classList.add('is-online');
-        const statusText = document.querySelector('#status-text');
         statusText.textContent = 'Server online';
     } catch (error) {
         console.error('Error fetching server status:', error);
+        statusDot.classList.add('is-offline');
+        statusText.textContent = 'Server offline';
     }
 }
 fetchServerStatus();
