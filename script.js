@@ -1,10 +1,11 @@
+const apiBase = location.port === '5500' ? 'http://localhost:8000' : '';
 async function fetchVisitorCount() {
     try {
         const alreadyCounted = localStorage.getItem('counted');
         console.log("Visitor count flag:", alreadyCounted);            
         const method = alreadyCounted ? "GET" : "POST";
         console.log("HTTP method:", method);
-        const response = await fetch('/api/visitors', { method: method });
+        const response = await fetch(`${apiBase}/api/visitors`, { method: method });
         if (!response.ok) {
             throw new Error(`Bad status: ${response.status}`);
         }
@@ -33,7 +34,7 @@ async function fetchServerStatus() {
     const statusDot = document.querySelector('.status-dot');
     const statusText = document.querySelector('#status-text');
     try {
-        const response = await fetch('/api/status');
+        const response = await fetch(`${apiBase}/api/status`);
         if (!response.ok) {
             throw new Error(`Bad status: ${response.status}`);
         }

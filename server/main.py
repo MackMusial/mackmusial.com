@@ -3,8 +3,15 @@ import sqlite3
 import database  # Ensure the database is initialized
 import time
 import psutil
+from fastapi.middleware.cors import CORSMiddleware 
 
 app = FastAPI()
+
+app.add_middleware(                                  
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_methods=['*']
+)
 
 @app.get("/api/visitors")
 def get_visitor_count():
