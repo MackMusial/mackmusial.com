@@ -1,15 +1,18 @@
 async function fetchVisitorCount() {
     try {
-        const alreadycounted = localStorage.getItem('counted');
-        console.log("Visitor count flag:", alreadycounted);            
-        const method = alreadycounted ? "GET" : "POST";
+        const alreadyCounted = localStorage.getItem('counted');
+        console.log("Visitor count flag:", alreadyCounted);            
+        const method = alreadyCounted ? "GET" : "POST";
         console.log("HTTP method:", method);
         const response = await fetch('/api/visitors', { method: method });
+        if (!response.ok) {
+            throw new Error(`Bad status: ${response.status}`);
+        }
         const data = await response.json();
         const visitorCount = document.querySelector('#visitor-count');
         visitorCount.textContent = data.count;
         console.log("Total visitors:", data.count);        
-        if (!alreadycounted) {
+        if (!alreadyCounted) {
             /**
              * This is used when its the first time a device is viewing the webpage. 
              * The browser is marked as counted so it doesnt send a post request again. 
