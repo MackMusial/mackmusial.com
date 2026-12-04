@@ -19,7 +19,7 @@ Portfolio site, live at https://mackmusial.com. Story: generalist (web, backend,
 ## How it's hosted
 - Laptop runs **Windows + OpenSSH (sshd)**. SSH shell is cmd: type `powershell` first; right-click pastes. Edit laptop files with VS Code Remote-SSH (`mackm@192.168.1.79`, platform Windows).
 - Repo at `C:\sites\mackmusial`, **auto-pulls `main` every 5 min, so a push = a deploy.** Never force-push or reset `main`. Finish work on branches.
-- Scheduled tasks start at boot as SYSTEM: **Caddy** (`C:\caddy\Caddyfile`, `:8080`, `file_server`, 404s `@git` and `@private` = `/.venv`, `/server`, `/CLAUDE.md`, `reverse_proxy /api/* 127.0.0.1:8000`), **Cloudflared** (tunnel; a few minutes after reboot, error 1033 meanwhile), **Uvicorn** (`.venv\Scripts\python -m uvicorn main:app` in `server\`, no time limit, restarts on crash).
+- Scheduled tasks start at boot as SYSTEM: **Caddy** (`C:\caddy\Caddyfile`, `:8080`, `file_server`, 404s `@git` and `@private` = `/.venv`, `/server`, `/CLAUDE.md`, `reverse_proxy /api/* 127.0.0.1:8000`), **Cloudflared** (tunnel; a few minutes after reboot, error 1033 meanwhile), **Uvicorn** (`.venv\Scripts\python -m uvicorn main:app` in `server\`, no time limit; "restart on failure" ×3 doesn't revive it if Python dies later: it died 2026-12-02 → `/api` 502 until `Start-ScheduledTask Uvicorn`).
 - Reload Caddy: `C:\caddy\caddy.exe reload --config C:\caddy\Caddyfile`. After server code changes: `Stop-ScheduledTask Uvicorn; Start-ScheduledTask Uvicorn`. Reboot over SSH: `Restart-Computer -Force`.
 - Cloudflare caches JS/CSS for 4h (Dev Mode expires after 3h): after changing them, purge the file or add `?v=N` to the `src`. Rate limit on `POST /api/visitors`: 3 per 10 s per IP (verified).
 
