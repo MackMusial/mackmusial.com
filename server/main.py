@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 import sqlite3
 import database  # Ensure the database is initialized
+import time
+import psutil
 
 app = FastAPI()
 
@@ -21,3 +23,8 @@ def add_visitor():
     conn.commit()
     conn.close()
     return get_visitor_count()
+
+@app.get("/api/status")
+def get_status():
+    uptime_seconds = time.time() - psutil.boot_time()
+    return {"status": "online", "uptime_seconds": int(uptime_seconds)}

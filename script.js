@@ -26,4 +26,23 @@ async function fetchVisitorCount() {
     }
 }
 
+async function fetchServerStatus() {
+    const statusDot = document.querySelector('.status-dot');
+    const statusText = document.querySelector('#status-text');
+    try {
+        const response = await fetch('/api/status');
+        if (!response.ok) {
+            throw new Error(`Bad status: ${response.status}`);
+        }
+        const data = await response.json();
+        console.log(data);
+        statusDot.classList.add('is-online');
+        statusText.textContent = 'Server online';
+    } catch (error) {
+        console.error('Error fetching server status:', error);
+        statusDot.classList.add('is-offline');
+        statusText.textContent = 'Server offline';
+    }
+}
+fetchServerStatus();
 fetchVisitorCount();

@@ -15,7 +15,7 @@
 - **Restart Uvicorn** so it drops the CORS middleware (removed 2026-12-01, pushed but the running process has the old code): SSH in → `powershell` → `Stop-ScheduledTask Uvicorn; Start-ScheduledTask Uvicorn` → check the footer count on mackmusial.com.
 
 ## Next (pick one)
-- **Live server status:** `/api/status` route + JS that toggles `.is-online` and swaps the text, so "Server online" stops being hardcoded.
+- **Live server status + uptime (in progress, branch `server-status-light`):** `/api/status` route ✅, footer span + `.is-online` CSS ✅. Next: `.is-offline`, laptop uptime via `psutil.boot_time()`, JS that checks `response.ok` (Caddy returns 502 when Uvicorn is down, and `fetch` doesn't throw on that), toggles the class and shows "Online · up 3 days".
 - **Counter polish:** make the local dev footer show a number (the relative path hits Live Server); check `response.ok` before `.json()`; rename `alreadycounted` → `alreadyCounted`.
 - **Badge placement:** move the badges from the square's corners onto the ring's edge; mind the code card on phones.
 - **Code card fixes:** phone text is 0.45rem, aim for ≥0.65rem; check it doesn't cover the pills/buttons from 451 to 1231px.
@@ -31,12 +31,11 @@
 ## Ideas (not decided)
 - Scroll reveal with `IntersectionObserver` + reduced motion.
 - Footer year updated by JS.
-- Live uptime card instead of fake stats.
 - "Ask about Mack" AI chat on the laptop with a local model (Llama 3.2 3B, ~21 tok/s). Needs rate limiting, answers limited to real facts, an "AI-generated, may be wrong" note, and parameterized SQL.
 - Christmas: Santa hat on the ring, red/green glows, string of lights.
 
 ## Before calling it done
-- About says "I wrote every line": practice or rewrite the parts Claude wrote (list in `CLAUDE.md`).
+- About says "I wrote every line": practice or rewrite the parts Claude wrote.
 - The "AI" tagline depends on the chatbot existing.
 - "Server online" must be real (status route).
 - Decide on a public email.
