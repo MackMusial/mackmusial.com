@@ -7,12 +7,9 @@
 4. Project cards + resume (resume ✅)
 5. Animations (in progress)
 6. JavaScript basics ✅
-7. Visitor counter API ✅ (status route next)
+7. Visitor counter API ✅ + live server status ✅
 8. Self-hosting on the laptop ✅
 9. Polish: accessibility, Lighthouse, SEO/social tags
-
-## When home (laptop)
-- **Restart Uvicorn** so it drops the CORS middleware (removed 2026-12-01, pushed but the running process has the old code): SSH in → `powershell` → `Stop-ScheduledTask Uvicorn; Start-ScheduledTask Uvicorn` → check the footer count on mackmusial.com.
 
 ## Next (pick one)
 - **Live server status + uptime (in progress, branch `server-status-light`):** `/api/status` route ✅, footer span + `.is-online` CSS ✅. Next: `.is-offline`, laptop uptime via `psutil.boot_time()`, JS that checks `response.ok` (Caddy returns 502 when Uvicorn is down, and `fetch` doesn't throw on that), toggles the class and shows "Online · up 3 days".
@@ -37,5 +34,4 @@
 ## Before calling it done
 - About says "I wrote every line": practice or rewrite the parts Claude wrote.
 - The "AI" tagline depends on the chatbot existing.
-- "Server online" must be real (status route).
 - Decide on a public email.
