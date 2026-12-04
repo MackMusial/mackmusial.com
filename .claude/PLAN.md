@@ -11,9 +11,6 @@
 8. Self-hosting on the laptop ✅
 9. Polish: accessibility, Lighthouse, SEO/social tags
 
-## When home (laptop)
-- After merging `script-polish`: restart Uvicorn (`Stop-ScheduledTask Uvicorn; Start-ScheduledTask Uvicorn`) so it loads the CORS change, and purge `script.js` in Cloudflare.
-
 ## Next (pick one)
 - **Live server status + uptime (in progress, branch `server-status-light`):** `/api/status` route ✅, footer span + `.is-online` CSS ✅. Next: `.is-offline`, laptop uptime via `psutil.boot_time()`, JS that checks `response.ok` (Caddy returns 502 when Uvicorn is down, and `fetch` doesn't throw on that), toggles the class and shows "Online · up 3 days".
 - **Badge placement:** move the badges from the square's corners onto the ring's edge; mind the code card on phones.
