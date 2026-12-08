@@ -85,6 +85,7 @@ p {
 .button:hover,
 .button:focus-visible {
     filter: brightness(1.2);
+    transform: translateY(-2px);
 }
 
 /* Visible ring for keyboard users */
@@ -111,7 +112,7 @@ p {
 .avatar-ring {
     --ring: 5px;
     /* Thickness of the ring */
-    width: 200px;
+    width: 280px;
     /* Set a fixed width for the ring */
     aspect-ratio: 1;
     /* This ensures the ring maintains a square aspect ratio */
@@ -152,7 +153,7 @@ p {
 
 .hero-photo {
     position: relative;
-    margin-right: 21.5rem;
+    margin-inline: auto;
 }
 
 .badge {
@@ -281,6 +282,7 @@ p {
     gap: 1.25rem;
     justify-content: space-between;
     align-items: center;
+    padding-top: 4rem;
 }
 
 .skills {
@@ -317,6 +319,23 @@ p {
 
 .skills li:nth-child(5n+5) {
     background: #be185d;
+}
+
+.contact-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contact-link {
+  background: linear-gradient(135deg, #0d9488, #2563eb);
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .footer {
@@ -506,6 +525,8 @@ p {
 
     .hero-photo {
         margin-top: 5rem;
+        margin-left: 0;
+        margin-right: 16rem;
     }
 }
 
