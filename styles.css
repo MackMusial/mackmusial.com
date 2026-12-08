@@ -508,7 +508,11 @@ p {
     }
 }
 
-
+@media (max-width: 1700px) {
+    .hero-photo {
+        margin-right: 18.5rem;
+    }
+}
 @media (max-width: 1040px) {
     .hero {
         flex-direction: column;
@@ -526,7 +530,7 @@ p {
     .hero-photo {
         margin-top: 5rem;
         margin-left: 0;
-        margin-right: 16rem;
+        margin-right: 17rem;
     }
 }
 
