@@ -1,3 +1,3 @@
-https://mackmusial.github.io/mackmusial.com/
+mackmusial.com
 
 Live Demo
