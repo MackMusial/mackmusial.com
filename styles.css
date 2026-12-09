@@ -154,6 +154,7 @@ p {
 .hero-photo {
     position: relative;
     margin-inline: auto;
+    margin-right: 20rem;
 }
 
 .badge {
