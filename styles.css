@@ -112,6 +112,7 @@ p {
     list-style: none;
     padding: 0;
     flex-wrap: wrap;
+    justify-content: end;
 }
 
 .nav-links a {

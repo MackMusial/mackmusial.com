@@ -13,7 +13,7 @@
 
 ## Now: hero-only redesign (branch `redesign`)
 Mockup (approved 2026-12-09): https://claude.ai/artifact/S335M5qeGnSeSGjMHAW7Kj
-1. `about.html`: shared banner/footer, top nav, About text, server-status card, skill pills, Let's talk.
+1. `about.html`: shared banner/footer, top nav, About text, server-status card, skill pills, Let's talk. *Done so far:* structure, nav styled and right-aligned in `.container`. *Next:* style the page (spacing under nav, status card, contact).
 2. `index.html` → one screen: centered photo + ring + badges, huge name ("Musial" in gradient), typed tagline inside a small terminal window with macOS dots (window grows as it types = option A; B "fixed width" kept on the mockup's Typing artboard in case), 3 door cards (About / Projects / Let's talk) in liquid glass (glass only on these), small résumé link, footer. Snowfall stays.
 3. Phone layout (cards become rows), reduced motion, then `?v=` bump and merge.
 (The old "badge placement" / "code card" items are replaced by this; the code card goes away on the home page.)
