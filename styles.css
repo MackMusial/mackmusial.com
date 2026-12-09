@@ -45,6 +45,22 @@ main {
     margin: 0.25rem 0 0.5rem 0;
 }
 
+.dev-banner {
+    background-color: var(--surface-color);
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    font-weight: bold;
+    margin: -1rem -1rem 0;/* Negative margins to offset the body padding */
+    padding: 0.5rem 1rem;
+    border-image: linear-gradient(to right, #22d3ee, #7c3aed, #ec4899);
+    border-image-slice: 1;
+}
+
+.dev-banner p {
+    margin: 0 auto;
+    font-size: 0.875rem;
+}
+
 h1 {
     font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 700;
