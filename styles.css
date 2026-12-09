@@ -61,7 +61,7 @@ main {
     font-size: 0.875rem;
 }
 
-h1 {
+.hero-name, .about-title {
     font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 700;
     line-height: 0.9;
