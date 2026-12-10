@@ -111,6 +111,22 @@ p {
     text-decoration: none;
     transition: 0.3s ease;
 }
+.menu-toggle {
+    display: none;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-color);
+    border-radius: 2px;
+}
 
 .nav-links {
     display: flex;
@@ -614,6 +630,11 @@ p {
 }
 
 @media (max-width: 600px) {
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+    }
 
     /* Fewer flakes on a small screen so it doesn't look busy */
     .snowflakes span:nth-child(n+19) {
