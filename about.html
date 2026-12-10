@@ -13,9 +13,15 @@
     <aside class="dev-banner" aria-label="Site notice">
         <p>This site is currently in development</p>
     </aside>
-    <header class="container">
-        <nav>
-            <ul class="nav-links">
+    <header class="container site-header">
+        <a class="brand" href="index.html"><img src="assets/mack-musial.jpg" alt="Mack Musial" class="logo"></a>
+        <nav aria-label="Main navigation">
+            <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html" aria-current="page">About me</a></li>
                 <li><a href="projects.html">Projects</a></li>
@@ -33,7 +39,7 @@
                 sitting in my house. Next, I'm building an AI chatbot that runs on that same hardware, so you'll be able
                 to ask it about me directly.</p>
         </section>
-        <section class="container skills-section"> 
+        <section class="container skills-section">
             <h2>Skills</h2>
             <ul class="skills">
                 <li>Python</li>

@@ -78,6 +78,12 @@ main {
     width: 100%;
 }
 
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 p {
     color: var(--muted-text-color);
     max-width: 65ch;
@@ -204,6 +210,13 @@ p {
     position: relative;
     margin-inline: auto;
     margin-top: 4rem;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .badge {
