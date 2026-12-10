@@ -1,4 +1,6 @@
-*, *::after, *::before {
+*,
+*::after,
+*::before {
     box-sizing: border-box;
 }
 
@@ -50,7 +52,8 @@ main {
     border-bottom: 2px solid var(--border-color);
     text-align: center;
     font-weight: bold;
-    margin: -1rem -1rem 0;/* Negative margins to offset the body padding */
+    margin: -1rem -1rem 0;
+    /* Negative margins to offset the body padding */
     padding: 0.5rem 1rem;
     border-image: linear-gradient(to right, #22d3ee, #7c3aed, #ec4899);
     border-image-slice: 1;
@@ -61,7 +64,8 @@ main {
     font-size: 0.875rem;
 }
 
-h1 {
+.hero-name,
+.about-title {
     font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 700;
     line-height: 0.9;
@@ -72,6 +76,12 @@ h1 {
     max-width: 1200px;
     margin: 0 auto;
     width: 100%;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 p {
@@ -101,6 +111,71 @@ p {
     text-decoration: none;
     transition: 0.3s ease;
 }
+.menu-toggle {
+    display: none;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    position: absolute;
+    left: 8px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.bar:nth-child(1) { top: 13px; }
+.bar:nth-child(2) { top: 19px; }
+.bar:nth-child(3) { top: 25px; }
+
+.menu-toggle.is-open .bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle.is-open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.is-open .bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: end;
+}
+
+.nav-links a {
+    color: var(--muted-text-color);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.nav-links a[aria-current="page"] {
+    color: var(--button-text-color);
+    border-bottom: 2px solid var(--accent-color);
+}
 
 .button:hover,
 .button:focus-visible {
@@ -117,6 +192,7 @@ p {
 .resume-link {
     background: linear-gradient(135deg, #0f766e, #2563eb);
 }
+
 .project-link {
     background-image: linear-gradient(135deg, rgb(31, 81, 255), rgb(138, 43, 226), rgb(209, 0, 47));
 }
@@ -170,7 +246,14 @@ p {
 .hero-photo {
     position: relative;
     margin-inline: auto;
-    margin-right: 20rem;
+    margin-top: 4rem;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .badge {
@@ -212,9 +295,11 @@ p {
     0% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-5px);
     }
+
     100% {
         transform: translateY(0);
     }
@@ -229,9 +314,8 @@ p {
     padding: 1rem 1.25rem;
     border-radius: 12px;
     backdrop-filter:
-        blur(18px)
-        saturate(1.5);
-    box-shadow: 
+        blur(18px) saturate(1.5);
+    box-shadow:
         inset 0 1px 0 rgb(255 255 255 / 0.2),
         0 12px 32px rgb(0 0 0 / 0.45),
         inset 0 -1px 0 rgb(0 0 0 / 0.2);
@@ -299,8 +383,7 @@ p {
     background-color: rgb(31 31 31 / 0.4);
     border: 1px solid rgb(255 255 255 / 0.08);
     backdrop-filter:
-        blur(18px)
-        saturate(1.5);
+        blur(18px) saturate(1.5);
     box-shadow:
         inset 0 1px 0 rgb(255 255 255 / 0.15),
         0 12px 32px rgb(0 0 0 / 0.4);
@@ -335,6 +418,7 @@ p {
     justify-content: space-between;
     align-items: center;
     padding-top: 2rem;
+    flex-direction: column;
 }
 
 .skills {
@@ -563,12 +647,50 @@ p {
 
     .hero-photo {
         margin-top: 5rem;
-        margin-left: 0;
-        margin-right: 18.5rem;
     }
 }
 
 @media (max-width: 600px) {
+
+    .site-header {
+        position: relative;
+        align-items: center;
+        min-height: 48px;
+    }
+
+    .site-header nav {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        z-index: 10;
+        min-width: 12rem;
+        margin: 0;
+        padding: 0.5rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background-color: var(--surface-color);
+        box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.65rem 0.75rem;
+    }
 
     /* Fewer flakes on a small screen so it doesn't look busy */
     .snowflakes span:nth-child(n+19) {
@@ -643,7 +765,7 @@ p {
     .snowflakes {
         display: none;
     }
-    
+
     .badge {
         animation: none;
     }

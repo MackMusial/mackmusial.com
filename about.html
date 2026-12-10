@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mack Musial · About</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <aside class="dev-banner" aria-label="Site notice">
+        <p>This site is currently in development</p>
+    </aside>
+    <header class="container site-header">
+        <a class="brand" href="index.html"><img src="assets/mack-musial.jpg" alt="Mack Musial" class="logo"></a>
+        <nav aria-label="Main navigation">
+            <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" aria-current="page">About me</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html#contact">Let's talk</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="container about" id="about">
+            <h1 class="about-title">About me</h1>
+            <p>I'm a generalist who likes knowing how every layer works. I build web front ends and Python backends,
+                design databases, and set up the networking and security that keep it all running. I've also dabbled in
+                game design.</p>
+            <p>This site is the proof. I wrote every line of it, and it runs on an old laptop with a broken keyboard
+                sitting in my house. Next, I'm building an AI chatbot that runs on that same hardware, so you'll be able
+                to ask it about me directly.</p>
+        </section>
+        <section class="container skills-section">
+            <h2>Skills</h2>
+            <ul class="skills">
+                <li>Python</li>
+                <li>Java</li>
+                <li>C#</li>
+                <li>C++</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Quasar</li>
+                <li>Vue</li>
+                <li>Tailwind</li>
+                <li>SQL</li>
+                <li>Git</li>
+            </ul>
+        </section>
+        <section class="container contact" id="contact">
+            <h2>Let's talk</h2>
+            <p>Hiring, building something new, need a teammate for a hackathon, or just want to nerd out? Feel free to
+                reach out! My inbox is open.</p>
+            <a class="button contact-link" href="mailto:mackmusial@gmail.com">Send me an email</a>
+        </section>
+    </main>
+    <footer class="container footer">
+        <p>&copy; 2026 Mack Musial</p>
+        <div class="server-status">
+            <p>This website is hosted on my own hardware!</p>
+            <p><span class="status-dot" aria-hidden="true"></span><span id="status-text">Checking&hellip;</span></p>
+        </div>
+        <p>Total visitors: <span id="visitor-count">&mdash;</span></p>
+    </footer>
+</body>
+
+</html>

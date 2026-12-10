@@ -11,9 +11,12 @@
 8. Self-hosting on the laptop ✅
 9. Polish: accessibility, Lighthouse, SEO/social tags
 
-## Next (pick one)
-- **Badge placement:** move the badges from the square's corners onto the ring's edge; mind the code card on phones.
-- **Code card fixes:** phone text is 0.45rem, aim for ≥0.65rem; check it doesn't cover the pills/buttons from 451 to 1231px.
+## Now: hero-only redesign (branch `redesign`)
+Mockup (approved 2026-12-09): https://claude.ai/artifact/S335M5qeGnSeSGjMHAW7Kj
+1. `about.html`: shared banner/footer, top nav, About text, server-status card, skill pills, Let's talk. *Done so far:* structure, nav, brand photo link, `.site-header` flex (both pages), hamburger ≤600px: bars morph to ✕ with a transition, vertical dropdown panel (absolute under `.site-header nav`), `setMenuOpen()` syncs `.is-open` + `aria-expanded` + label, closes on link click and Escape. *Next:* bar transition off in reduced motion → optional glass + staggered links on the dropdown → status card and contact.
+2. `index.html` → one screen: centered photo + ring + badges, huge name ("Musial" in gradient), typed tagline inside a small terminal window with macOS dots (window grows as it types = option A; B "fixed width" kept on the mockup's Typing artboard in case), 3 door cards (About / Projects / Let's talk) in liquid glass (glass only on these), small résumé link, footer. Snowfall stays.
+3. Phone layout (cards become rows), reduced motion, then `?v=` bump and merge.
+(The old "badge placement" / "code card" items are replaced by this; the code card goes away on the home page.)
 
 ## Later
 - **Cloudflare Turnstile** on `POST /api/visitors` (~2–3 h), so scripts can't inflate the count (the rate limit only slows them down, and cookies don't help). The page gets a token → sends it with the POST → FastAPI verifies it with Cloudflare's siteverify using a secret key (env var on the laptop, never in git) → only then insert. Optional: one count per hashed IP per day.
