@@ -50,3 +50,9 @@ async function fetchServerStatus() {
 }
 fetchServerStatus();
 fetchVisitorCount();
+const navLinks = document.querySelector('.nav-links');
+const hamburgerButton = document.querySelector('.menu-toggle');
+
+hamburgerButton.addEventListener('click', () => {
+    navLinks.classList.toggle('is-open');
+});

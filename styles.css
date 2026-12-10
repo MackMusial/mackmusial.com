@@ -636,6 +636,14 @@ p {
         flex-direction: column;
     }
 
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
     /* Fewer flakes on a small screen so it doesn't look busy */
     .snowflakes span:nth-child(n+19) {
         display: none;
