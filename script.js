@@ -50,26 +50,3 @@ async function fetchServerStatus() {
 }
 fetchServerStatus();
 fetchVisitorCount();
-const navLinks = document.querySelector('.nav-links');
-const hamburgerButton = document.querySelector('.menu-toggle');
-
-if (navLinks && hamburgerButton) {
-    const setMenuOpen = (isOpen) => {
-        navLinks.classList.toggle('is-open', isOpen);
-        hamburgerButton.classList.toggle('is-open', isOpen);
-        hamburgerButton.setAttribute('aria-expanded', String(isOpen));
-        hamburgerButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-    };
-
-    hamburgerButton.addEventListener('click', () => {
-        setMenuOpen(hamburgerButton.getAttribute('aria-expanded') !== 'true');
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setMenuOpen(false);
-    });
-}
