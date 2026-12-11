@@ -58,11 +58,11 @@ async function fetchServerStatus() {
             uptime.textContent = `${Math.floor(hours / 24)} d ${hours % 24} h`; //display uptime in days and hours
         }
         statusDots.forEach((dot) => dot.classList.add('is-online'));
-        statusTexts.forEach((text) => text.textContent = 'Server online');
+        statusTexts.forEach((text) => text.textContent = 'Online');
     } catch (error) {
         console.error('Error fetching server status:', error);
         statusDots.forEach((dot) => dot.classList.add('is-offline'));
-        statusTexts.forEach((text) => text.textContent = 'Server offline');
+        statusTexts.forEach((text) => text.textContent = 'Offline');
     }
 }
 fetchServerStatus();
