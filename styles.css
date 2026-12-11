@@ -614,6 +614,11 @@ p {
 }
 
 @media (max-width: 600px) {
+
+    .nav-links li:first-child {
+        display: none;
+    }
+    
     /* Fewer flakes on a small screen so it doesn't look busy */
     .snowflakes span:nth-child(n+19) {
         display: none;

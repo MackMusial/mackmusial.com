@@ -13,7 +13,7 @@
 
 ## Now: hero-only redesign (branch `redesign`)
 Mockup (approved 2026-12-09): https://claude.ai/artifact/S335M5qeGnSeSGjMHAW7Kj. Every page: dev banner, glows, snowfall, footer (©, online · hosted on my own hardware, visitors).
-1. `about.html`: header = brand photo + name link (left), nav across the top (Home / About / Projects / Contact, current page underlined in accent), wraps on phones. **Remove the hamburger** (bad idea): its HTML, CSS and menu JS. Then: About text (`// about.md`, h1, gradient bar, 2 paragraphs) + server-status card (`$ status --server`, Online, Uptime + Visitors tiles), skill pills, Let's talk box with "Send me an email" button.
+1. `about.html`: header = brand photo + name link (left), nav across the top (Home / About / Projects / Contact, current page underlined in accent), on phones Home is hidden (photo links home). Hamburger removed ✅ (2026-12-11). Next: About text (`// about.md`, h1, gradient bar, 2 paragraphs) + server-status card (`$ status --server`, Online, Uptime + Visitors tiles), skill pills, Let's talk box with "Send me an email" button.
 2. `index.html` → one screen, no top nav: faint grid background, centered photo + ring + 3 badges, `const hello = "Hey there! I'm"`, huge name ("Musial" in gradient), typed tagline in a small terminal window with macOS dots (option A: window grows as it types), 3 door cards (About me / Projects / Let's talk: icon, title, one line, →) in liquid glass (glass only on these), small résumé link. Code card goes away.
 3. Phone: name on 2 lines, tagline wraps (no typing), door cards become rows. Then reduced motion, `?v=` bump and merge.
 
