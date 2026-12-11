@@ -69,7 +69,25 @@ main {
     font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 700;
     line-height: 0.9;
-    margin: 0.25rem 0 1rem 0;
+    margin: 0.25rem 0 1rem ;
+}
+
+.about-title::after {
+    content: "";
+    display: block;
+    width: 4.65em;
+    height: 4px;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, #22d3ee, #7c3aed, #ec4899);
+    box-shadow: 0 0 12px rgb(124 58 237 / 0.6);
+    margin-top: 0.5rem;
+}
+
+.about-label {
+    color: var(--accent-color);
+    font-size: 0.875rem;
+    margin-bottom: 0;
+    font-family: ui-monospace, Consolas, monospace;
 }
 
 .container {
@@ -336,6 +354,7 @@ p {
         --angle: 360deg;
     }
 }
+
 
 /* About + contact share a glass card treatment so they don't look like bare text */
 .about,
@@ -618,7 +637,7 @@ p {
     .nav-links li:first-child {
         display: none;
     }
-    
+
     /* Fewer flakes on a small screen so it doesn't look busy */
     .snowflakes span:nth-child(n+19) {
         display: none;
