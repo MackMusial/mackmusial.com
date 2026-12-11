@@ -26,14 +26,23 @@
     </header>
     <main>
         <section class="container about" id="about">
-            <p class="about-label" aria-hidden="true">// about.md</p>
-            <h1 class="about-title">About me</h1>
-            <p>I'm a generalist who likes knowing how every layer works. I build web front ends and Python backends,
-                design databases, and set up the networking and security that keep it all running. I've also dabbled in
-                game design.</p>
-            <p>This site is the proof. I wrote every line of it, and it runs on an old laptop with a broken keyboard
-                sitting in my house. Next, I'm building an AI chatbot that runs on that same hardware, so you'll be able
-                to ask it about me directly.</p>
+            <div class="about-text">
+                <p class="about-label" aria-hidden="true">// about.md</p>
+                <h1 class="about-title">About me</h1>
+                <p>I'm a generalist who likes knowing how every layer works. I build web front ends and Python backends,
+                    design databases, and set up the networking and security that keep it all running. I've also dabbled
+                    in game design.
+                </p>
+                <p>This site is the proof. I wrote every line of it, and it runs on an old laptop with a broken keyboard
+                    sitting in my house. Next, I'm building an AI chatbot that runs on that same hardware, so you'll be
+                    able to ask it about me directly.
+                </p>
+            </div>
+            <aside class="status-card">
+                <p class="status-prompt">$ status --server</p>
+                <p><span class="status-dot" aria-hidden="true"></span><span class="status-text">Checking&hellip;</span></p>
+
+            </aside>
         </section>
         <section class="container skills-section">
             <h2>Skills</h2>
@@ -63,7 +72,7 @@
         <p>&copy; 2026 Mack Musial</p>
         <div class="server-status">
             <p>This website is hosted on my own hardware!</p>
-            <p><span class="status-dot" aria-hidden="true"></span><span id="status-text">Checking&hellip;</span></p>
+            <p><span class="status-dot" aria-hidden="true"></span><span class="status-text">Checking&hellip;</span></p>
         </div>
         <p>Total visitors: <span id="visitor-count">&mdash;</span></p>
     </footer>

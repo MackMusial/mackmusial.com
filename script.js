@@ -31,21 +31,20 @@ async function fetchVisitorCount() {
 }
 
 async function fetchServerStatus() {
-    const statusDot = document.querySelector('.status-dot');
-    const statusText = document.querySelector('#status-text');
+    const statusDots = document.querySelectorAll('.status-dot');
+    const statusTexts = document.querySelectorAll('.status-text');
     try {
         const response = await fetch(`${apiBase}/api/status`);
         if (!response.ok) {
             throw new Error(`Bad status: ${response.status}`);
         }
         const data = await response.json();
-        console.log(data);
-        statusDot.classList.add('is-online');
-        statusText.textContent = 'Server online';
+        statusDots.forEach((dot) => dot.classList.add('is-online'));
+        statusTexts.forEach((text) => text.textContent = 'Server online');
     } catch (error) {
         console.error('Error fetching server status:', error);
-        statusDot.classList.add('is-offline');
-        statusText.textContent = 'Server offline';
+        statusDots.forEach((dot) => dot.classList.add('is-offline'));
+        statusTexts.forEach((text) => text.textContent = 'Server offline');
     }
 }
 fetchServerStatus();
