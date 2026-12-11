@@ -41,7 +41,16 @@
             <aside class="status-card">
                 <p class="status-prompt">$ status --server</p>
                 <p><span class="status-dot" aria-hidden="true"></span><span class="status-text">Checking&hellip;</span></p>
-
+                <dl class="status-tiles">
+                    <div class="status-tile">
+                        <dt>Uptime</dt>
+                        <dd class="uptime">&mdash;</dd>
+                    </div>
+                    <div class="status-tile">
+                        <dt>Visitors</dt>
+                        <dd class="visitor-count">&mdash;</dd>
+                    </div>
+                </dl>
             </aside>
         </section>
         <section class="container skills-section">
@@ -74,7 +83,7 @@
             <p>This website is hosted on my own hardware!</p>
             <p><span class="status-dot" aria-hidden="true"></span><span class="status-text">Checking&hellip;</span></p>
         </div>
-        <p>Total visitors: <span id="visitor-count">&mdash;</span></p>
+        <p>Total visitors: <span class="visitor-count">&mdash;</span></p>
     </footer>
 </body>
 
