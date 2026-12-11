@@ -81,15 +81,8 @@ p {
 
 .site-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-}
-
-.logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
 }
 
 .nav-links {
@@ -98,7 +91,7 @@ p {
     list-style: none;
     padding: 0;
     flex-wrap: wrap;
-    justify-content: end;
+    justify-content: center;
 }
 
 .nav-links a {
@@ -756,15 +749,15 @@ p {
 /* ==================== Phone (≤600px) ==================== */
 
 @media (max-width: 600px) {
-    /* Nav: the brand photo already links home */
-    .nav-links li:first-child {
-        display: none;
-    }
-
     /* About */
 
     .about {
         flex-direction: column;
+    }
+
+    .about,
+    .contact {
+        margin-top: 2rem;
     }
 
     .status.card {
