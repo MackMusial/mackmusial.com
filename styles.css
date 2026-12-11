@@ -546,7 +546,7 @@ p {
     background: linear-gradient(135deg, #be185d, #7c3aed);
 }
 
-/* ==================== Footer + server status ==================== */
+/* ==================== Footer + server status + Social links ==================== */
 
 .footer {
     display: flex;
@@ -594,6 +594,33 @@ p {
     box-shadow: 0 0 6px var(--status-offline-color);
 }
 
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--muted-text-color);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    color: var(--text-color);
+    border-color: var(--accent-color);
+}
 /* ==================== Background glows ==================== */
 
 /* Behind everything (z-index: -1); overflow: hidden stops the big blurs from adding scroll */

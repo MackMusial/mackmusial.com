@@ -13,7 +13,7 @@
 
 ## Now: hero-only redesign (branch `redesign`)
 Mockup (approved 2026-12-09): https://claude.ai/artifact/S335M5qeGnSeSGjMHAW7Kj. Every page: dev banner, glows, snowfall, footer (©, online · hosted on my own hardware, visitors).
-1. `about.html`: header = brand photo + name link (left), nav across the top (Home / About / Projects / Contact, current page underlined in accent), on phones Home is hidden (photo links home). Hamburger removed ✅, About text (open, no card) ✅, status card ✅ (2026-12-11). Next: check About + card at 375/600/1040, name next to the brand photo (if it still fits on phones), compare skill pills and Let's talk with the mockup.
+1. `about.html`: centered nav, no brand photo ✅, About text (open, no card) ✅, status card ✅, footer social icons ✅ (2026-12-11). Next: **the background** (match the mockup: glows and, on home, the faint grid), check About + card + footer at 320/375/600/1040, compare skill pills and Let's talk with the mockup. Leftovers in `styles.css` phone query: Copilot's repeated `.about, .contact { margin-top }` block, and `.status.card` typo (should be `.status-card`, so the phone `width: 100%` never applies).
 2. `index.html` → one screen, no top nav: faint grid background, centered photo + ring + 3 badges, `const hello = "Hey there! I'm"`, huge name ("Musial" in gradient), typed tagline in a small terminal window with macOS dots (option A: window grows as it types), 3 door cards (About me / Projects / Let's talk: icon, title, one line, →) in liquid glass (glass only on these), small résumé link. Code card goes away.
 3. Phone: name on 2 lines, tagline wraps (no typing), door cards become rows. Then reduced motion, `?v=` bump and merge.
 
