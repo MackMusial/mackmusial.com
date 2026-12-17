@@ -513,16 +513,17 @@ p {
     list-style: none;
     padding: 0;
     display: flex;
-    gap: 0.5rem;
+    gap: 0.625rem;
     flex-wrap: wrap;
 }
 
 .skills li {
     color: var(--button-text-color);
-    padding: .3rem 0.8rem;
-    border-radius: 999px;
+    padding: .5rem 1rem;
+    border-radius: 999px; /* Fully rounded pill shape */
     /* Fully rounded pill shape */
-    font-size: 0.875rem;
+    font-size: .9375rem; /* 15px */
+    font-weight: 600;
 }
 
 /* 5 colors that repeat: 1st, 6th, 11th… pill get the first color, and so on */
