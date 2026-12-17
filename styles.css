@@ -558,7 +558,15 @@ p {
 .contact-link {
     background: linear-gradient(135deg, #be185d, #7c3aed);
     flex-shrink: 0;
-  }
+}
+
+.contact h2::after {
+    width: 100%;
+}
+
+.contact-text p {
+    margin: 0;
+}
 
 /* ==================== Footer + server status + Social links ==================== */
 

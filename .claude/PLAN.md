@@ -13,8 +13,8 @@
 
 ## Now: hero-only redesign (branch `redesign`)
 Mockup (approved 2026-12-09): https://claude.ai/artifact/S335M5qeGnSeSGjMHAW7Kj. Every page: dev banner, glows, snowfall, footer (©, online · hosted on my own hardware, visitors).
-1. `about.html`: centered nav, no brand photo ✅, About text (open, no card) ✅, status card ✅, footer social icons ✅ (2026-12-11), glows + snowfall ✅, widths checked ✅, phone-query leftovers fixed ✅ (2026-12-15). Next: compare skill pills and Let's talk with the mockup.
-2. `index.html` → one screen, no top nav: faint grid background, centered photo + ring + 3 badges, `const hello = "Hey there! I'm"`, huge name ("Musial" in gradient), typed tagline in a small terminal window with macOS dots (option A: window grows as it types), 3 door cards (About me / Projects / Let's talk: icon, title, one line, →) in liquid glass (glass only on these), small résumé link. Code card goes away.
+1. `about.html`: centered nav, no brand photo ✅, About text (open, no card) ✅, status card ✅, footer social icons ✅ (2026-12-11), glows + snowfall ✅, widths checked ✅, phone-query leftovers fixed ✅ (2026-12-15), skill pills + Let's talk matched to mockup ✅ (2026-12-16; Let's talk = flex row, stacks ≤600px, bar = text width, no bottom `p` margin).
+2. `index.html` → one screen, no top nav: faint grid background, centered photo + ring + 3 badges, `const hello = "Hey there! I'm"`, huge name ("Musial" in gradient), typed tagline in a small terminal window with macOS dots (option A: window grows as it types), 3 door cards (About me / Projects / Let's talk: icon, title, one line, →) in liquid glass (glass only on these), small résumé link. Code card goes away. **Next:** delete the nav `<header class="site-header">` and the `.code-card` div from `index.html` (keep their CSS for now: about.html uses the nav), then check photo/ring/badges.
 3. Phone: name on 2 lines, tagline wraps (no typing), door cards become rows. Then reduced motion, `?v=` bump and merge.
 
 ## Later
