@@ -172,6 +172,7 @@ p {
     font-weight: 700;
     line-height: 0.9;
     margin: 0.25rem 0 1rem;
+    color: #ffffff;
 }
 
 .hero-tagline {
@@ -368,6 +369,11 @@ p {
 /* ==================== Cards (About + Let's talk) ==================== */
 
 /* Space above the About and Let's talk sections */
+.skill-header {
+    color: #ffffff;
+    font-size: 1.75rem;
+}
+
 .about,
 .contact {
     margin-top: 4rem;
