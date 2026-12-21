@@ -164,8 +164,8 @@ p {
 
 .hero-intro {
     font-family: var(--font-mono);
-    color: var(--text-color);
-    font-size: 1.5rem;
+    color: var(--muted-text-color);
+    font-size: 1rem;
     font-weight: 400;
     margin: 0.25rem 0 0.5rem 0;
 }
@@ -178,6 +178,13 @@ p {
     line-height: 0.9;
     margin: 0.25rem 0 1rem;
     color: #ffffff;
+}
+
+.hero-lastname {
+    background-image: linear-gradient(135deg, #22d3ee, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero-tagline {
