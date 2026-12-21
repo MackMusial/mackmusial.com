@@ -8,6 +8,7 @@
 - Reviews: say what's good and what's wrong, call out bad habits plainly (semantics, accessibility, responsive, naming). Watch for Copilot autocomplete garbage.
 - Prefer MDN. No frameworks/CSS libraries until I've learned the plain version.
 - Git: I run the commands and write the commit messages. Remind me when to commit.
+- Grade my commit message (letter grade + one fix) every time you check work I've committed, by senior-dev standards: imperative subject of ~50 characters that names what changed and where, body only when the *why* isn't obvious, one logical change per commit, no typos. Not every line needs a mention.
 - Scope: "do it all" = the current task only. Don't start features I didn't ask for.
 - **The plan lives in `PLAN.md`** (roadmap, next steps, later, ideas). This file holds how we work, what's built, and what I've learned. Claude keeps both current and short (replace stale items, don't append a log).
 
