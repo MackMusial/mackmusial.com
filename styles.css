@@ -158,6 +158,10 @@ p {
     flex-direction: column;
 }
 
+.hero-text {
+    text-align: center;
+}
+
 .hero-intro {
     color: var(--text-color);
     font-size: 1.5rem;
@@ -183,6 +187,7 @@ p {
 
 .hero-actions {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 0.75rem;
 }
@@ -776,14 +781,6 @@ p {
 @media (max-width: 1040px) {
 
     /* Hero */
-    .hero {
-        flex-direction: column;
-    }
-
-    .hero-text {
-        text-align: center;
-    }
-
     .skills,
     .hero-actions {
         justify-content: center;
