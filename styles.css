@@ -163,7 +163,7 @@ p {
 }
 
 .hero-intro {
-    font: var(--font-mono);
+    font-family: var(--font-mono);
     color: var(--text-color);
     font-size: 1.5rem;
     font-weight: 400;
