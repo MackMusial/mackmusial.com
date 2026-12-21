@@ -200,7 +200,6 @@ p {
 .hero-photo {
     position: relative;
     margin-inline: auto;
-    margin-top: 4rem;
 }
 
 .avatar-ring {
@@ -789,10 +788,6 @@ p {
     .hero-actions {
         justify-content: center;
     }
-
-    .hero-photo {
-        margin-top: 5rem;
-    }
 }
 
 /* ==================== Phone (≤600px) ==================== */
@@ -819,11 +814,6 @@ p {
     }
 
     /* Hero */
-    .hero-photo {
-        margin-top: 3.5rem;
-        margin-right: 10.5rem;
-    }
-
     .avatar-ring {
         width: 150px;
     }
