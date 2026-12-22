@@ -211,6 +211,7 @@ p {
     font-family: var(--font-mono);
     margin: 0;
     padding: 0.9rem 1rem;
+    color: var(--text-color);
 }
 
 .terminal-title {
@@ -220,7 +221,24 @@ p {
 }
 
 .prompt {
-    color: var(--status-online-color)
+    color: var(--status-online-color);
+}
+
+.terminal-text::after {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: 1em;
+    margin-left: .25rem;
+    vertical-align: text-bottom;
+    background-color: var(--text-color);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 .hero-actions {
@@ -921,6 +939,10 @@ p {
 
     .badge {
         animation: none;
+    }
+
+    .terminal-text::after {
+        display: none;
     }
 }
 
