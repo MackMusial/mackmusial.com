@@ -207,6 +207,22 @@ p {
     margin-bottom: 0;
 }
 
+.terminal-line {
+    font-family: var(--font-mono);
+    margin: 0;
+    padding: 0.9rem 1rem;
+}
+
+.terminal-title {
+    font-family: var(--font-mono);
+    color: var(--muted-text-color);
+    font-size: 0.8rem;
+}
+
+.prompt {
+    color: var(--status-online-color)
+}
+
 .hero-actions {
     display: flex;
     justify-content: center;
