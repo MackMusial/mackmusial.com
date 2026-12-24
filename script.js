@@ -67,8 +67,14 @@ async function fetchServerStatus() {
 }
 
 async function typeTagline() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
     const terminalText = document.querySelector('.terminal-text');
     if (terminalText) {
+        const terminalLine = document.querySelector('.terminal-line');
+        terminalLine.style.minHeight = `${terminalLine.offsetHeight}px`;
+        terminalLine.style.minWidth = `min(${terminalLine.offsetWidth}px, 100vw - 2.25rem)`
         const tagline = terminalText.textContent;
         while (true) {
             for (let i = 1; i <= tagline.length; i++) {
