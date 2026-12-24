@@ -8,7 +8,7 @@ const apiBase = location.port === '5500' ? 'http://localhost:8000' : '';
 async function fetchVisitorCount() {
     try {
         const alreadyCounted = localStorage.getItem('counted');
-        console.log("Visitor count flag:", alreadyCounted);            
+        console.log("Visitor count flag:", alreadyCounted);
         const method = alreadyCounted ? "GET" : "POST";
         console.log("HTTP method:", method);
         const response = await fetch(`${apiBase}/api/visitors`, { method: method });
@@ -18,7 +18,7 @@ async function fetchVisitorCount() {
         const data = await response.json();
         const visitorCounts = document.querySelectorAll('.visitor-count');
         visitorCounts.forEach((count) => count.textContent = data.count);
-        console.log("Total visitors:", data.count);        
+        console.log("Total visitors:", data.count);
         if (!alreadyCounted) {
             /**
              * This is used when its the first time a device is viewing the webpage. 
@@ -28,20 +28,20 @@ async function fetchVisitorCount() {
              * This is a simple way to prevent the visitor count from being inflated by the same device. 
              * It is not a perfect solution, but it is a simple one.
              * A more robust solution would be to use cookies or a server-side session to track unique visitors. 
-             */            
+             */
             localStorage.setItem('counted', 'true');
         }
     } catch (error) {
         console.error('Error fetching visitor count:', error);
     }
 }
-    /**
-    * This function fetches the server status from the API and updates the UI accordingly.
-    * It selects all elements with the class 'status-dot' and 'status-text' to update their status based on the server response.
-    * If the server is online, it adds the 'is-online' class to the status dots and updates the status text to 'Server online'.
-    * If the server is offline or there is an error fetching the status, it adds the 'is-offline' class to the status dots and updates the status text to 'Server offline'.
-    * It also fetches the server uptime in seconds and converts it to days and hours for display.
-    */
+/**
+* This function fetches the server status from the API and updates the UI accordingly.
+* It selects all elements with the class 'status-dot' and 'status-text' to update their status based on the server response.
+* If the server is online, it adds the 'is-online' class to the status dots and updates the status text to 'Server online'.
+* If the server is offline or there is an error fetching the status, it adds the 'is-offline' class to the status dots and updates the status text to 'Server offline'.
+* It also fetches the server uptime in seconds and converts it to days and hours for display.
+*/
 async function fetchServerStatus() {
     const statusDots = document.querySelectorAll('.status-dot');
     const statusTexts = document.querySelectorAll('.status-text');
@@ -65,5 +65,21 @@ async function fetchServerStatus() {
         statusTexts.forEach((text) => text.textContent = 'Offline');
     }
 }
+
+async function typeTagline() {
+    const terminalText = document.querySelector('.terminal-text');
+    if (terminalText) {
+        const tagline = terminalText.textContent;
+        while (true) {
+            for (let i = 1; i <= tagline.length; i++) {
+                terminalText.textContent = tagline.slice(0, i);
+                await new Promise((resolve) => setTimeout(resolve, 50)); //wait .05 seconds 
+            }
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+        }
+    }
+}
+
 fetchServerStatus();
 fetchVisitorCount();
+typeTagline();
