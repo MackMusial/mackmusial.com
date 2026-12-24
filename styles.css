@@ -942,7 +942,7 @@ p {
     }
 
     .terminal-text::after {
-        display: none;
+        animation: none;
     }
 }
 
