@@ -1,8 +1,13 @@
-*, *::after, *::before {
+/* ==================== Reset + variables ==================== */
+
+*,
+*::after,
+*::before {
     box-sizing: border-box;
 }
 
 :root {
+    --font-mono: ui-monospace, Consolas, monospace;
     --bg-color: #181818;
     --text-color: #cccccc;
     --surface-color: #1f1f1f;
@@ -21,6 +26,8 @@
     --code-string-color: #ce9178;
 }
 
+/* ==================== Base ==================== */
+
 body {
     display: flex;
     background-color: var(--bg-color);
@@ -38,20 +45,29 @@ main {
     flex-grow: 1;
 }
 
-.hero-intro {
-    color: var(--text-color);
-    font-size: 1.5rem;
-    font-weight: 400;
-    margin: 0.25rem 0 0.5rem 0;
+p {
+    color: var(--muted-text-color);
+    max-width: 65ch;
 }
+
+/* Must stay above .about/.contact/.footer: they override its margin-top */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ==================== Dev banner ==================== */
 
 .dev-banner {
     background-color: var(--surface-color);
     border-bottom: 2px solid var(--border-color);
     text-align: center;
     font-weight: bold;
-    margin: -1rem -1rem 0;/* Negative margins to offset the body padding */
+    margin: -1rem -1rem 0;
+    /* Negative margins to offset the body padding */
     padding: 0.5rem 1rem;
+    /* Gradient bottom border; border-image needs a slice to show */
     border-image: linear-gradient(to right, #22d3ee, #7c3aed, #ec4899);
     border-image-slice: 1;
 }
@@ -61,37 +77,46 @@ main {
     font-size: 0.875rem;
 }
 
-h1 {
-    font-size: clamp(2.5rem, 10vw, 5.5rem);
-    font-weight: 700;
-    line-height: 0.9;
-    margin: 0.25rem 0 1rem 0;
-}
+/* ==================== Header + nav ==================== */
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-p {
-    color: var(--muted-text-color);
-    max-width: 65ch;
-}
-
-.hero-tagline {
-    color: var(--text-color);
-    font-size: 1.25rem;
-    margin-bottom: 1.25rem;
-}
-
-.hero-actions {
+.site-header {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
 }
 
-/* Shared by both hero buttons */
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: var(--muted-text-color);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+/* The page you're on: white text, accent underline */
+.nav-links a[aria-current="page"] {
+    color: var(--button-text-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* ==================== Buttons ==================== */
+
+/* Shared by every button; each one adds its own gradient below or in its section */
 .button {
     display: inline-block;
     padding: 1rem 1.2rem;
@@ -117,14 +142,126 @@ p {
 .resume-link {
     background: linear-gradient(135deg, #0f766e, #2563eb);
 }
+
 .project-link {
     background-image: linear-gradient(135deg, rgb(31, 81, 255), rgb(138, 43, 226), rgb(209, 0, 47));
 }
 
+/* ==================== Hero (home) ==================== */
+
+.hero {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    flex-direction: column;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.hero-intro {
+    font-family: var(--font-mono);
+    color: var(--muted-text-color);
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0.25rem 0 0.5rem 0;
+}
+
+/* Huge bold title: the home page name and the About page title */
+.hero-name,
+.about-title {
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    margin: 0.25rem 0 1rem;
+    color: #ffffff;
+}
+
+.hero-lastname {
+    background-image: linear-gradient(to right, #22d3ee, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.terminal {
+    width: fit-content;
+    margin: 0 auto 1.25rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-bar .apple-dots {
+    margin-bottom: 0;
+}
+
+.terminal-line {
+    font-family: var(--font-mono);
+    margin: 0;
+    padding: 0.9rem 1rem;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.terminal-title {
+    font-family: var(--font-mono);
+    color: var(--muted-text-color);
+    font-size: 0.8rem;
+}
+
+.prompt {
+    color: var(--status-online-color);
+}
+
+.terminal-text::after {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: 1em;
+    margin-left: .25rem;
+    vertical-align: text-bottom;
+    background-color: var(--text-color);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---------- Photo + spinning ring ---------- */
+
+/* Registering --angle as an <angle> lets the browser animate it (a plain custom property would just jump) */
 @property --angle {
     syntax: "<angle>";
     initial-value: 0deg;
     inherits: false;
+}
+
+/* position: relative so the badges and code card are placed against the photo */
+.hero-photo {
+    position: relative;
+    margin-inline: auto;
 }
 
 .avatar-ring {
@@ -167,17 +304,21 @@ p {
     border: 4px solid var(--bg-color);
 }
 
-.hero-photo {
-    position: relative;
-    margin-inline: auto;
-    margin-right: 20rem;
+@keyframes spin {
+    to {
+        --angle: 360deg;
+    }
 }
 
+/* ---------- Floating badges ---------- */
+
+/* Must stay above .badge-*: its animation shorthand would reset their animation-delay */
 .badge {
+    color: var(--button-text-color);
     position: absolute;
-    border-radius: 8px;
-    width: 36px;
-    height: 36px;
+    border-radius: 14px;
+    width: 52px;
+    height: 52px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -185,26 +326,23 @@ p {
 }
 
 .badge-server {
-    top: 0;
-    left: 0;
+    top: 18px;
+    left: -64px;
     background-image: linear-gradient(135deg, #EC4899, #8B5CF6);
-    rotate: 10deg;
     animation-delay: 0.0s;
 }
 
 .badge-code {
-    bottom: 0;
-    left: 0;
+    top: 70px;
+    right: -70px;
     background-image: linear-gradient(135deg, #8B5CF6, #22D3EE);
     animation-delay: -1s;
-    rotate: -10deg;
 }
 
 .badge-ai {
-    bottom: 0;
-    right: 0;
+    bottom: -6px;
+    left: -36px;
     background-image: linear-gradient(135deg, #22D3EE, #EC4899);
-    rotate: 15deg;
     animation-delay: -2s;
 }
 
@@ -212,13 +350,17 @@ p {
     0% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-5px);
     }
+
     100% {
         transform: translateY(0);
     }
 }
+
+/* ---------- Glass code card ---------- */
 
 .code-card {
     position: absolute;
@@ -229,9 +371,8 @@ p {
     padding: 1rem 1.25rem;
     border-radius: 12px;
     backdrop-filter:
-        blur(18px)
-        saturate(1.5);
-    box-shadow: 
+        blur(18px) saturate(1.5);
+    box-shadow:
         inset 0 1px 0 rgb(255 255 255 / 0.2),
         0 12px 32px rgb(0 0 0 / 0.45),
         inset 0 -1px 0 rgb(0 0 0 / 0.2);
@@ -263,16 +404,16 @@ p {
 
 .code-card pre {
     margin: 0;
-    font-family: ui-monospace, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.85rem;
     line-height: 1.5;
 }
 
-.code-card .keyword {
+.keyword {
     color: var(--code-keyword-color);
 }
 
-.code-card .variable {
+.variable {
     color: var(--code-variable-color);
 }
 
@@ -284,26 +425,25 @@ p {
     color: var(--code-property-color);
 }
 
-@keyframes spin {
-    to {
-        --angle: 360deg;
-    }
+/* ==================== Cards (About + Let's talk) ==================== */
+
+/* Space above the About and Let's talk sections */
+.skill-header {
+    color: #ffffff;
+    font-size: 1.75rem;
 }
 
-/* About + contact share a glass card treatment so they don't look like bare text */
 .about,
 .contact {
     margin-top: 4rem;
-    padding: 2rem 2.25rem;
-    border-radius: 16px;
-    background-color: rgb(31 31 31 / 0.4);
-    border: 1px solid rgb(255 255 255 / 0.08);
-    backdrop-filter:
-        blur(18px)
-        saturate(1.5);
-    box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.15),
-        0 12px 32px rgb(0 0 0 / 0.4);
+}
+
+.contact,
+.status-card {
+    background: rgb(31 31 31 / 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 24px;
 }
 
 .about h2,
@@ -329,30 +469,123 @@ p {
     box-shadow: 0 0 12px rgb(124 58 237 / 0.6);
 }
 
-.hero {
+/* ==================== About ==================== */
+
+/* Text on the left, status card on the right; flex-start keeps the card from stretching to the text's height */
+.about {
     display: flex;
-    gap: 1.25rem;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 2rem;
+    gap: 2rem;
+    align-items: flex-start;
 }
+
+.about-text {
+    flex: 1;
+}
+
+.status-card {
+    display: flex;
+    width: 22rem;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.status-card p {
+    margin: 0;
+}
+
+.status-prompt {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted-text-color);
+}
+
+.status-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--button-text-color);
+}
+
+.status-line .status-dot {
+    width: 10px;
+    height: 10px;
+    margin-right: 0;
+    translate: 0 2px;
+}
+
+.status-note {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.status-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+}
+
+.status-tile {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+}
+
+.status-tile dt {
+    font-size: 0.75rem;
+    color: var(--muted-text-color);
+}
+
+.status-tile dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--button-text-color);
+}
+
+.about-label {
+    color: var(--accent-color);
+    font-size: 0.875rem;
+    margin-bottom: 0;
+    font-family: var(--font-mono);
+}
+
+/* (.about-title's size is shared with .hero-name, in the Hero section) */
+.about-title::after {
+    content: "";
+    display: block;
+    width: 4.65em;
+    height: 4px;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, #22d3ee, #7c3aed, #ec4899);
+    box-shadow: 0 0 12px rgb(124 58 237 / 0.6);
+    margin-top: 0.5rem;
+}
+
+/* ==================== Skills ==================== */
 
 .skills {
     list-style: none;
     padding: 0;
     display: flex;
-    gap: 0.5rem;
+    gap: 0.625rem;
     flex-wrap: wrap;
 }
 
 .skills li {
     color: var(--button-text-color);
-    padding: .3rem 0.8rem;
+    padding: .5rem 1rem;
     border-radius: 999px;
     /* Fully rounded pill shape */
-    font-size: 0.875rem;
+    font-size: .9375rem; /* 15px */
+    font-weight: 600;
 }
 
+/* 5 colors that repeat: 1st, 6th, 11th… pill get the first color, and so on */
 .skills li:nth-child(5n+1) {
     background: #0e7490;
 }
@@ -373,9 +606,28 @@ p {
     background: #be185d;
 }
 
+/* ==================== Let's talk ==================== */
+.contact {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
 .contact-link {
     background: linear-gradient(135deg, #be185d, #7c3aed);
+    flex-shrink: 0;
 }
+
+.contact h2::after {
+    width: 100%;
+}
+
+.contact-text p {
+    margin: 0;
+}
+
+/* ==================== Footer + server status + Social links ==================== */
 
 .footer {
     display: flex;
@@ -402,6 +654,7 @@ p {
     border-radius: 999px;
 }
 
+/* Grey while checking; script.js adds .is-online or .is-offline */
 .status-dot {
     display: inline-block;
     width: 0.5rem;
@@ -422,6 +675,36 @@ p {
     box-shadow: 0 0 6px var(--status-offline-color);
 }
 
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--muted-text-color);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    color: var(--text-color);
+    border-color: var(--accent-color);
+}
+/* ==================== Background glows ==================== */
+
+/* Behind everything (z-index: -1); overflow: hidden stops the big blurs from adding scroll */
 .glows {
     position: absolute;
     inset: 0;
@@ -468,8 +751,9 @@ p {
     background-image: radial-gradient(circle, rgb(217 70 239 / 0.5), transparent 70%);
 }
 
-/* Snowfall.
-   .snowflakes is fixed to the screen, so it keeps snowing while you scroll.
+/* ==================== Snowfall ==================== */
+
+/* .snowflakes is fixed to the screen, so it keeps snowing while you scroll.
    Each flake runs two animations on two different properties, so they don't overwrite each other:
    - snow-fall moves `translate` straight down at a steady (linear) speed
    - snow-sway moves `transform` side to side and slows at each end (ease-in-out, alternate), like a drifting flake
@@ -547,65 +831,41 @@ p {
     }
 }
 
+/* ==================== Tablet (≤1040px) ==================== */
+
 @media (max-width: 1040px) {
-    .hero {
-        flex-direction: column;
-    }
 
-    .hero-text {
-        text-align: center;
-    }
-
+    /* Hero */
     .skills,
     .hero-actions {
         justify-content: center;
     }
-
-    .hero-photo {
-        margin-top: 5rem;
-        margin-left: 0;
-        margin-right: 18.5rem;
-    }
 }
 
+/* ==================== Phone (≤600px) ==================== */
+
 @media (max-width: 600px) {
+    /* About */
 
-    /* Fewer flakes on a small screen so it doesn't look busy */
-    .snowflakes span:nth-child(n+19) {
-        display: none;
-    }
-
-    /* Smaller glows pushed to the edges so the hero isn't one wash */
-    .glow {
-        width: 70vw;
-        height: 70vw;
-    }
-
-    .glow-top-left {
-        top: -30vw;
-        left: -35vw;
-    }
-
-    .glow-top-right {
-        top: -20vw;
-        right: -30vw;
-    }
-
-    .glow-top-middle {
-        display: none;
-    }
-
-    .footer {
+    .about {
         flex-direction: column;
-        text-align: center;
     }
 
-    .server-status {
+    .about,
+    .contact {
+        margin-top: 2rem;
+    }
+
+    .status-card {
+            width: 100%;
+    }
+    
+    .contact {
         flex-direction: column;
-        gap: 0.25rem;
-        border-radius: 1rem;
+        gap: 1rem;
     }
 
+    /* Hero */
     .avatar-ring {
         width: 150px;
     }
@@ -629,11 +889,45 @@ p {
         font-size: 0.45rem;
     }
 
-    .hero-photo {
-        margin-top: 3.5rem;
-        margin-right: 10.5rem;
+    /* Footer */
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .server-status {
+        flex-direction: column;
+        gap: 0.25rem;
+        border-radius: 1rem;
+    }
+
+    /* Smaller glows pushed to the edges so the hero isn't one wash */
+    .glow {
+        width: 70vw;
+        height: 70vw;
+    }
+
+    .glow-top-left {
+        top: -30vw;
+        left: -35vw;
+    }
+
+    .glow-top-right {
+        top: -20vw;
+        right: -30vw;
+    }
+
+    .glow-top-middle {
+        display: none;
+    }
+
+    /* Fewer flakes on a small screen so it doesn't look busy */
+    .snowflakes span:nth-child(n+19) {
+        display: none;
     }
 }
+
+/* ==================== Accessibility preferences ==================== */
 
 @media (prefers-reduced-motion: reduce) {
     .avatar-ring {
@@ -643,8 +937,12 @@ p {
     .snowflakes {
         display: none;
     }
-    
+
     .badge {
+        animation: none;
+    }
+
+    .terminal-text::after {
         animation: none;
     }
 }
