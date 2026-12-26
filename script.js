@@ -71,7 +71,7 @@ async function typeTagline() {
         return;
     }
     const terminalText = document.querySelector('.terminal-text');
-    if (terminalText) {
+    if (terminalText) { //ensure the class exists before running
         const terminalLine = document.querySelector('.terminal-line');
         terminalLine.style.minHeight = `${terminalLine.offsetHeight}px`;
         terminalLine.style.minWidth = `min(${terminalLine.offsetWidth}px, 100vw - 2.125rem)`
