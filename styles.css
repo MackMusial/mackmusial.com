@@ -248,6 +248,20 @@ p {
     gap: 1rem;
 }
 
+.door-card {
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    text-decoration: none;
+}
+
+.door-card:hover,
+.door-card:focus-visible {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
 .hero-actions {
     display: flex;
     justify-content: center;
