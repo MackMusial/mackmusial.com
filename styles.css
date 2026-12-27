@@ -167,7 +167,7 @@ p {
     color: var(--muted-text-color);
     font-size: 1rem;
     font-weight: 400;
-    margin: 0.25rem 0 0.5rem 0;
+    margin: 0.25rem auto 0.5rem auto;
 }
 
 /* Huge bold title: the home page name and the About page title */
@@ -240,6 +240,12 @@ p {
     50% {
         opacity: 0;
     }
+}
+
+.door-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
 }
 
 .hero-actions {
