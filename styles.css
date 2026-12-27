@@ -893,6 +893,10 @@ p {
         width: 150px;
     }
 
+    .door-cards {
+        grid-template-columns: 1fr;
+    }
+
     .code-card {
         top: -2.5rem;
         left: 68%;
