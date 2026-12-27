@@ -254,6 +254,8 @@ p {
     border-radius: 12px;
     padding: 1rem;
     text-decoration: none;
+    background: rgb(31 31 31 / 0.4);
+    backdrop-filter: blur(18px);
 }
 
 .door-card:hover,
