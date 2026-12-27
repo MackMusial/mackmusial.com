@@ -135,10 +135,6 @@ p {
     outline-offset: 3px;
 }
 
-.resume-link {
-    background: linear-gradient(135deg, #0f766e, #2563eb);
-}
-
 /* ==================== Hero (home) ==================== */
 
 .hero {
@@ -246,6 +242,20 @@ p {
 .door-card:hover,
 .door-card:focus-visible {
     filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.resume-link {
+    display: inline-block;
+    color: var(--muted-text-color);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    transition: 0.3s ease;
+}
+
+.resume-link:hover, 
+.resume-link:focus-visible {
+    color: var(--text-color);
     transform: translateY(-2px);
 }
 
