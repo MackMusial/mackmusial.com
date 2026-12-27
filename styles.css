@@ -256,6 +256,7 @@ p {
     text-decoration: none;
     background: rgb(31 31 31 / 0.4);
     backdrop-filter: blur(18px);
+    transition: 0.3s ease;
 }
 
 .door-card:hover,
