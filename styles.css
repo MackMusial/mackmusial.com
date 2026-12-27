@@ -139,10 +139,6 @@ p {
     background: linear-gradient(135deg, #0f766e, #2563eb);
 }
 
-.project-link {
-    background-image: linear-gradient(135deg, rgb(31, 81, 255), rgb(138, 43, 226), rgb(209, 0, 47));
-}
-
 /* ==================== Hero (home) ==================== */
 
 .hero {
