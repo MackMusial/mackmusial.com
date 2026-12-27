@@ -13,8 +13,6 @@
     --surface-color: #1f1f1f;
     --muted-text-color: #9d9d9d;
     --accent-color: #4daafc;
-    --button-bg-color: #0078d4;
-    --button-hover-bg-color: #026ec1;
     --button-text-color: #ffffff;
     --border-color: #2b2b2b;
     --status-online-color: #3fb950;
@@ -22,8 +20,6 @@
     /* VS Code Dark Modern syntax colors */
     --code-keyword-color: #569cd6;
     --code-variable-color: #4fc1ff;
-    --code-property-color: #9cdcfe;
-    --code-string-color: #ce9178;
 }
 
 /* ==================== Base ==================== */
@@ -152,7 +148,6 @@ p {
 .hero {
     display: flex;
     gap: 1.25rem;
-    justify-content: space-between;
     align-items: center;
     padding-top: 2rem;
     flex-direction: column;
@@ -164,9 +159,6 @@ p {
 
 .hero-intro {
     font-family: var(--font-mono);
-    color: var(--muted-text-color);
-    font-size: 1rem;
-    font-weight: 400;
     margin: 0.25rem auto 0.5rem auto;
 }
 
@@ -201,10 +193,6 @@ p {
     gap: .75rem;
     padding: 0.6rem 0.9rem;
     border-bottom: 1px solid var(--border-color);
-}
-
-.terminal-bar .apple-dots {
-    margin-bottom: 0;
 }
 
 .terminal-line {
@@ -281,10 +269,9 @@ p {
     inherits: false;
 }
 
-/* position: relative so the badges and code card are placed against the photo */
+/* position: relative so the badges are placed against the photo */
 .hero-photo {
     position: relative;
-    margin-inline: auto;
 }
 
 .avatar-ring {
@@ -310,8 +297,6 @@ p {
     /* This adds a glow effect to the ring */
     animation: spin 6s linear infinite;
     /* This makes the ring spin continuously */
-    flex-shrink: 0;
-    /* This prevents the ring from shrinking in a flex container */
 }
 
 .avatar {
@@ -352,7 +337,6 @@ p {
     top: 18px;
     left: -64px;
     background-image: linear-gradient(135deg, #EC4899, #8B5CF6);
-    animation-delay: 0.0s;
 }
 
 .badge-code {
@@ -383,28 +367,11 @@ p {
     }
 }
 
-/* ---------- Glass code card ---------- */
-
-.code-card {
-    position: absolute;
-    top: -4rem;
-    left: 70%;
-    background-color: rgb(31 31 31 / 0.4);
-    border: 1px solid rgb(255 255 255 / 0.08);
-    padding: 1rem 1.25rem;
-    border-radius: 12px;
-    backdrop-filter:
-        blur(18px) saturate(1.5);
-    box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.2),
-        0 12px 32px rgb(0 0 0 / 0.45),
-        inset 0 -1px 0 rgb(0 0 0 / 0.2);
-}
+/* ---------- Terminal dots + code colors ---------- */
 
 .apple-dots {
     display: flex;
     gap: 6px;
-    margin-bottom: 0.75rem;
 }
 
 .apple-dots span {
@@ -425,13 +392,6 @@ p {
     background-color: #28c840;
 }
 
-.code-card pre {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    line-height: 1.5;
-}
-
 .keyword {
     color: var(--code-keyword-color);
 }
@@ -440,22 +400,9 @@ p {
     color: var(--code-variable-color);
 }
 
-.code-card .string {
-    color: var(--code-string-color);
-}
-
-.code-card .property {
-    color: var(--code-property-color);
-}
-
 /* ==================== Cards (About + Let's talk) ==================== */
 
 /* Space above the About and Let's talk sections */
-.skill-header {
-    color: #ffffff;
-    font-size: 1.75rem;
-}
-
 .about,
 .contact {
     margin-top: 4rem;
@@ -469,7 +416,6 @@ p {
     padding: 24px;
 }
 
-.about h2,
 .contact h2 {
     display: inline-block;
     margin: 0 0 1rem 0;
@@ -479,12 +425,11 @@ p {
     color: transparent;
 }
 
-/* Little glowing bar under each section heading */
-.about h2::after,
+/* Little glowing bar under the heading, as wide as its text */
 .contact h2::after {
     content: "";
     display: block;
-    width: 64px;
+    width: 100%;
     height: 3px;
     margin-top: 0.5rem;
     border-radius: 999px;
@@ -520,7 +465,6 @@ p {
 .status-prompt {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--muted-text-color);
 }
 
 .status-line {
@@ -591,6 +535,11 @@ p {
 
 /* ==================== Skills ==================== */
 
+.skill-header {
+    color: #ffffff;
+    font-size: 1.75rem;
+}
+
 .skills {
     list-style: none;
     padding: 0;
@@ -640,10 +589,6 @@ p {
 .contact-link {
     background: linear-gradient(135deg, #be185d, #7c3aed);
     flex-shrink: 0;
-}
-
-.contact h2::after {
-    width: 100%;
 }
 
 .contact-text p {
@@ -858,9 +803,8 @@ p {
 
 @media (max-width: 1040px) {
 
-    /* Hero */
-    .skills,
-    .hero-actions {
+    /* Skills */
+    .skills {
         justify-content: center;
     }
 }
@@ -880,9 +824,9 @@ p {
     }
 
     .status-card {
-            width: 100%;
+        width: 100%;
     }
-    
+
     .contact {
         flex-direction: column;
         gap: 1rem;
@@ -897,23 +841,9 @@ p {
         grid-template-columns: 1fr;
     }
 
-    .code-card {
-        top: -2.5rem;
-        left: 68%;
-        padding: 0.6rem 0.75rem;
-    }
-
-    .apple-dots {
-        margin-bottom: 0.5rem;
-    }
-
     .apple-dots span {
         width: 8px;
         height: 8px;
-    }
-
-    .code-card pre {
-        font-size: 0.45rem;
     }
 
     /* Footer */
