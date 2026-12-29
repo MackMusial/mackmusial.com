@@ -53,6 +53,15 @@ p {
     width: 100%;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap; /*keeps the text on one line*/
+    clip-path: inset(50%); /* crops away the last visible pixel */
+}
+
 /* ==================== Dev banner ==================== */
 
 .dev-banner {
