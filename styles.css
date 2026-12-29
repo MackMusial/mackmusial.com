@@ -269,7 +269,10 @@ p {
 .door-card:hover,
 .door-card:focus-visible {
     box-shadow: 0 0 28px color-mix(in srgb, var(--card-to) 45%, transparent);
-    transform: translateY(-4px);
+    transform: perspective(600px)
+        translateY(-4px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
 }
 
 .door-card h2 {
