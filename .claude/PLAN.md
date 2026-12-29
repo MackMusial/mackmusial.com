@@ -18,7 +18,7 @@ Cut down 2026-12-26 to launch sooner. Mockup (chosen 2026-12-23), page "Your pic
 
 1. **Finish the hero** ✅ (2026-12-29: door cards with icons, tinted colors and mouse tilt, small résumé link, tagline readable by screen readers).
 2. **Next: `projects.html` v1** (0 bytes now): shared parts copied from `about.html` (`aria-current` moves to Projects), then one simple card per project: title, short description, tech pills, links. 7 projects: Pristine Pools, this website, Golf Swing Analyzer, MACTE, DoctorLawn, IrishHillsMX, llama-lab.
-3. **Check and ship:** phone (name on 2 lines, tagline wraps and still types, door cards become rows), reduced motion, keyboard focus, all links, no console errors. `?v=` bump on every page, merge.
+3. **Check and ship:** phone (name on 2 lines, tagline wraps and still types, door cards become rows), reduced motion, keyboard focus, all links, no console errors. `script.js`: remove the debug `console.log`s, type the tagline once instead of looping (WCAG 2.2.2), fix the stale comments. `?v=` bump on every page for `styles.css` **and** `script.js` (it has none yet), merge.
 
 ## After launch
 1. **`how-it-works.html`** (new): intro + "Send a request" button, 6 stops in an `<ol>` of buttons (Browser → Cloudflare → Tunnel → Caddy → FastAPI → SQLite, the last 4 grouped as "On the laptop"), terminal log below.
