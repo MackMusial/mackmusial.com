@@ -16,10 +16,8 @@ Cut down 2026-12-26 to launch sooner. Mockup (chosen 2026-12-23), page "Your pic
 
 `about.html` ✅. Hero photo, ring, badges, name, terminal and typing tagline ✅.
 
-1. **Finish the hero** (`index.html`, one screen, no top nav)
-   - (a) 3 glass door cards ✅ (2026-12-26: grid, hover lift, stacked on phones). Projects button removed, résumé is a small link ✅. Icon on each card ✅ (2026-12-29).
-   - (b) **Next:** Full tagline for screen readers in a visually hidden span, and `aria-hidden` on the typed text. Add the missing `;` on the `minWidth` line in `typeTagline()`.
-2. **`projects.html` v1** (0 bytes now): shared parts copied from `about.html` (`aria-current` moves to Projects), then one simple card per project: title, short description, tech pills, links. 7 projects: Pristine Pools, this website, Golf Swing Analyzer, MACTE, DoctorLawn, IrishHillsMX, llama-lab.
+1. **Finish the hero** ✅ (2026-12-29: door cards with icons, tinted colors and mouse tilt, small résumé link, tagline readable by screen readers).
+2. **Next: `projects.html` v1** (0 bytes now): shared parts copied from `about.html` (`aria-current` moves to Projects), then one simple card per project: title, short description, tech pills, links. 7 projects: Pristine Pools, this website, Golf Swing Analyzer, MACTE, DoctorLawn, IrishHillsMX, llama-lab.
 3. **Check and ship:** phone (name on 2 lines, tagline wraps and still types, door cards become rows), reduced motion, keyboard focus, all links, no console errors. `?v=` bump on every page, merge.
 
 ## After launch

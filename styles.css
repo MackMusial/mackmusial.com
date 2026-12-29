@@ -237,38 +237,38 @@ p {
     gap: 1rem;
 }
 
-/* Each card gets two colors; together they run through the whole photo ring */
+/* Each card gets two colors, taken from the photo ring */
 .door-card:nth-child(1) {
     --card-from: #22d3ee;
     --card-to: #3b82f6;
 }
 
 .door-card:nth-child(2) {
-    --card-from: #3b82f6;
+    --card-from: #6366f1;
     --card-to: #a855f7;
 }
 
 .door-card:nth-child(3) {
-    --card-from: #a855f7;
+    --card-from: #d946ef;
     --card-to: #ec4899;
 }
 
-/* Gradient border: the first background fills the inside, the second shows through the transparent border */
+/* color-mix() = the card's color at a lower strength, so one variable gives every tint */
 .door-card {
     color: var(--text-color);
-    border: 2px solid transparent;
+    border: 1px solid color-mix(in srgb, var(--card-to) 40%, transparent);
     border-radius: 16px;
     padding: 1.25rem 1rem;
     text-decoration: none;
-    background:
-        linear-gradient(var(--bg-color), var(--bg-color)) padding-box,
-        linear-gradient(90deg, var(--card-from), var(--card-to)) border-box;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--card-to) 20%, transparent), rgb(31 31 31 / 0.4) 65%);
+    backdrop-filter: blur(18px);
     transition: 0.3s ease;
 }
 
 .door-card:hover,
 .door-card:focus-visible {
-    box-shadow: 0 0 28px color-mix(in srgb, var(--card-to) 45%, transparent);
+    border-color: var(--card-to);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--card-to) 30%, transparent);
     transform: perspective(600px)
         translateY(-4px)
         rotateX(var(--tilt-x, 0deg))
