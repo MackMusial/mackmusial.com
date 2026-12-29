@@ -95,13 +95,19 @@ const canTilt = window.matchMedia('(hover: hover) and (prefers-reduced-motion: n
 if (canTilt) {
     const doorCards = document.querySelectorAll('.door-card');
     doorCards.forEach((card) => {
-        card.addEventListener('pointermove', (event) => {const rect = card.getBoundingClientRect();
+        card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width;
             const y = (event.clientY - rect.top) / rect.height;
-            const tiltX = (.5 - y) * 12;
-            const tiltY = (x - .5) * 12;
+            const tiltX = (0.5 - y) * 12;
+            const tiltY = (x - 0.5) * 12;
             card.style.setProperty('--tilt-x', `${tiltX}deg`);
             card.style.setProperty('--tilt-y', `${tiltY}deg`);
         });
-    }); 
+
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--tilt-x');
+            card.style.removeProperty('--tilt-y');
+        });
+    });
 }
