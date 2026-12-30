@@ -687,8 +687,14 @@ p {
 }
 
 .projects-list a {
+    width: 13rem;
+    flex-shrink: 0;
     color: var(--muted-text-color);
-    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.project-text,
+.projects-list ul {
+    flex: 1;
 }
 
 /* ==================== Footer + server status + Social links ==================== */
