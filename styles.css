@@ -165,7 +165,7 @@ p {
 
 /* Huge bold title: the home page name and the About page title */
 .hero-name,
-.about-title {
+.page-title {
     font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 700;
     line-height: 0.9;
@@ -515,7 +515,7 @@ p {
     align-items: flex-start;
 }
 
-.about-text {
+.page-text {
     flex: 1;
 }
 
@@ -583,18 +583,21 @@ p {
     color: var(--button-text-color);
 }
 
-.about-label {
+.page-label {
     color: var(--accent-color);
     font-size: 0.875rem;
     margin-bottom: 0;
     font-family: var(--font-mono);
 }
 
-/* (.about-title's size is shared with .hero-name, in the Hero section) */
-.about-title::after {
+.page-title {
+    width: fit-content;
+}
+/* (.page-title's size is shared with .hero-name, in the Hero section) */
+.page-title::after {
     content: "";
     display: block;
-    width: 4.65em;
+    width: 100% ;
     height: 4px;
     border-radius: 999px;
     background-image: linear-gradient(90deg, #22d3ee, #7c3aed, #ec4899);
