@@ -665,6 +665,31 @@ p {
 .contact-text p {
     margin: 0;
 }
+/* ==================== Projects ==================== */
+
+.projects-list {
+    border-top: 1px solid var(--border-color);
+}
+
+.projects-list article {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem 0;
+    display: flex;
+    gap: 2rem;
+}
+
+.projects-list h2 {
+    margin: 0 0 0.25rem 0;
+    color: var(--button-text-color);
+}
+.projects-list article:last-child {
+    border-bottom: none;
+}
+
+.projects-list a {
+    color: var(--muted-text-color);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
 
 /* ==================== Footer + server status + Social links ==================== */
 
