@@ -103,7 +103,6 @@ p {
     color: var(--muted-text-color);
     text-decoration: none;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
     transition: color 0.3s ease, background-color 0.3s ease;
 }
 
