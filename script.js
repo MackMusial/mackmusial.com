@@ -73,9 +73,20 @@ async function typeTagline() {
     const terminalText = document.querySelector('.terminal-text');
     if (terminalText) { //ensure the class exists before running
         const terminalLine = document.querySelector('.terminal-line');
-        terminalLine.style.minHeight = `${terminalLine.offsetHeight}px`;
-        terminalLine.style.minWidth = `min(${terminalLine.offsetWidth}px, 100vw - 2.125rem)`;
         const tagline = terminalText.textContent;
+        // Keeps room for the full tagline, so the terminal doesn't grow or shrink while it types
+        const reserveSpace = () => {
+            const typedSoFar = terminalText.textContent;
+            // Clear the old sizes and show the full tagline, so we measure its natural size
+            terminalLine.style.minHeight = '';
+            terminalLine.style.minWidth = '';
+            terminalText.textContent = tagline;
+            terminalLine.style.minHeight = `${terminalLine.offsetHeight}px`;
+            terminalLine.style.minWidth = `min(${terminalLine.offsetWidth}px, 100vw - 2.125rem)`;
+            terminalText.textContent = typedSoFar;
+        };
+        reserveSpace();
+        window.addEventListener('resize', reserveSpace); // the text wraps differently at each width
         while (true) {
             for (let i = 1; i <= tagline.length; i++) {
                 terminalText.textContent = tagline.slice(0, i);
