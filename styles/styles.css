@@ -1053,6 +1053,12 @@ p {
         margin-top: 0.5rem;
     }
 
+    /* Projects */
+    .projects-list article {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
     /* Footer */
     .footer {
         flex-direction: column;
