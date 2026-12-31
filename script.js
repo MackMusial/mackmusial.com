@@ -73,10 +73,10 @@ async function typeTagline() {
         };
         reserveSpace();
         window.addEventListener('resize', reserveSpace); // the text wraps differently at each width
-            for (let i = 1; i <= tagline.length; i++) {
-                terminalText.textContent = tagline.slice(0, i);
-                await new Promise((resolve) => setTimeout(resolve, 50)); //wait .05 seconds 
-            }
+        for (let i = 1; i <= tagline.length; i++) {
+            terminalText.textContent = tagline.slice(0, i);
+            await new Promise((resolve) => setTimeout(resolve, 50)); //wait .05 seconds 
+        }
     }
 }
 
