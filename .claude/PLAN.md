@@ -17,8 +17,8 @@ Cut down 2026-12-26 to launch sooner. Mockup (chosen 2026-12-23), page "Your pic
 `about.html` ✅. Hero photo, ring, badges, name, terminal and typing tagline ✅.
 
 1. **Finish the hero** ✅ (2026-12-29: door cards with icons, tinted colors and mouse tilt, small résumé link, tagline readable by screen readers).
-2. **In progress: `projects.html` v1.** All 7 projects are in (Pristine Pools, this website, Golf Swing Analyzer, MACTE, DoctorLawn, IrishHillsMX, weather-app) as text / tech list / link rows. **Next: phone layout (≤600px)**, the rows have no phone rules yet.
-3. **Check and ship:** phone (name on 2 lines, tagline wraps and still types, door cards become rows), reduced motion, keyboard focus, all links, no console errors. `script.js`: remove the debug `console.log`s, type the tagline once instead of looping (WCAG 2.2.2), fix the stale comments. `?v=` bump on every page for `styles.css` **and** `script.js` (it has none yet), merge.
+2. **`projects.html` v1** ✅ (2026-12-31: 7 projects as text / tech list / link rows, stacked ≤600px).
+3. **Next: check and ship** (`script.js` cleanup first): phone (name on 2 lines, tagline wraps and still types, door cards become rows), reduced motion, keyboard focus, all links, no console errors. `script.js`: remove the debug `console.log`s, type the tagline once instead of looping (WCAG 2.2.2), fix the stale comments. `?v=` bump on every page for `styles.css` **and** `script.js` (it has none yet), merge.
 
 ## After launch
 1. **`how-it-works.html`** (new): intro + "Send a request" button, 6 stops in an `<ol>` of buttons (Browser → Cloudflare → Tunnel → Caddy → FastAPI → SQLite, the last 4 grouped as "On the laptop"), terminal log below.
